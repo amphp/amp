@@ -26,8 +26,9 @@ final class TimeoutCancellation implements Cancellation
 
         \assert((bool) ($trace = \debug_backtrace(\DEBUG_BACKTRACE_IGNORE_ARGS)));
 
-        $this->callbackId = EventLoop::delay($timeout, static function () use (&$trace, $source, $message): void {
-            if ($trace ?? false) {
+        $trace ??= [];
+        $this->callbackId = EventLoop::delay($timeout, static function () use ($trace, $source, $message): void {
+            if ($trace) {
                 $message .= \sprintf("\r\n%s was created here: %s", self::class, Internal\formatStacktrace($trace));
             } else {
                 $message .= \sprintf(" (Enable assertions for a backtrace of the %s creation)", self::class);

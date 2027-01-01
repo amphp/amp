@@ -30,6 +30,8 @@ class TimeoutCancellationTest extends TestCase
             if ((int) \ini_get('zend.assertions') > 0) {
                 self::assertStringContainsString('TimeoutCancellation was created here', $message);
                 self::assertStringContainsString('TimeoutCancellationTest.php:' . $line, $message);
+            } else {
+                self::assertStringContainsString('Enable assertions for a backtrace', $message);
             }
         }
     }
