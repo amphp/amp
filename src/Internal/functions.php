@@ -22,19 +22,25 @@ namespace Amp\Internal;
  */
 function formatStacktrace(array $trace): string
 {
-    return \implode("\n", \array_map(static function (array $e, int $i): string {
-        $line = "#{$i} ";
+    $output = "";
+    foreach ($trace as $i => $e) {
+        if ($output !== "") {
+            $output .= "\n";
+        }
+        $output .= "#{$i} ";
 
         if (isset($e["file"], $e['line'])) {
-            $line .= "{$e['file']}:{$e['line']} ";
+            $output .= "{$e['file']}:{$e['line']} ";
         }
 
         if (isset($e["class"], $e["type"])) {
-            $line .= $e["class"] . $e["type"];
+            $output .= $e["class"] . $e["type"];
         }
 
-        return $line . $e["function"] . "()";
-    }, $trace, \array_keys($trace)));
+        $output .= $e["function"] . "()";
+    }
+
+    return $output;
 }
 
 /**
